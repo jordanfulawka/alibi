@@ -9,11 +9,34 @@ public final class Mansion {
     // [roomName, index]
     // [study, 0], [hallway, 1], [kitchen, 2], [library, 3], [lounge, 4], [conservatory, 5]
 
+    public static Mansion defaultLayout() {
+        List<Room> rooms = new ArrayList<>(List.of(
+                new Room(0, "Study"),
+                new Room(1, "Hallway"),
+                new Room(2, "Kitchen"),
+                new Room(3, "Library"),
+                new Room(4, "Lounge"),
+                new Room(5, "Conservatory")
+        ));
+
+        boolean[][] adjacencyMatrix = {
+                {true,true,false,true,false,false},
+                {true,true,true,false,true,false},
+                {false,true,true,false,false,true},
+                {true,false,false,true,true,false},
+                {false,true,false,true,true,true},
+                {false,false,true,false,true,true}
+        };
+
+        return new Mansion(rooms, adjacencyMatrix);
+    }
+
+
     public Mansion(List<Room> rooms, boolean[][] adjacent) {
-        this.rooms = rooms;
+        this.rooms = List.copyOf(rooms);
         this.adjacent = adjacent;
 
-        dist = new int[6][6];;
+        dist = new int[rooms.size()][rooms.size()];
         for(int[] row : dist) {
             Arrays.fill(row, -1);
         }
@@ -40,8 +63,7 @@ public final class Mansion {
     }
 
     public List<Room> moves(Room from) {
-        int roomIndex = rooms.indexOf(from);
-        boolean[] adjacentRooms = adjacent[roomIndex];
+        boolean[] adjacentRooms = adjacent[from.id()];
 
         List<Room> roomsToMoveTo = new ArrayList<>();
 
@@ -61,5 +83,7 @@ public final class Mansion {
         return dist[a.id()][b.id()];
     }
 
-
+    public List<Room> getRooms() {
+        return this.rooms;
+    }
 }
