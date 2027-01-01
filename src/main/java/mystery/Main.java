@@ -1,5 +1,6 @@
 package mystery;
 
+import mystery.gen.TruthPrinter;
 import mystery.gen.TruthSimulator;
 import mystery.gen.WorldGeneration;
 import mystery.model.Crime;
@@ -29,6 +30,10 @@ public class Main {
         Crime crime = WorldGeneration.pickCrime(random, cast, mansion);
 
         Truth truth = TruthSimulator.simulate(cast, crime, mansion, random);
+
+        if(debug) {
+            TruthPrinter.print(truth);
+        }
 
 
 
